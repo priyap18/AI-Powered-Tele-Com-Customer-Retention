@@ -1,0 +1,43 @@
+2026-08-07 20:32:30,095 - INFO - 
+__________________________Data Balancing is beginning__________________________
+
+2026-08-07 20:32:30,095 - INFO - Before applying SMOTENC  on final_train_data shape: (5634, 22)
+2026-08-07 20:32:30,095 - INFO - Before applying SMOTENC on y_train class distribution:
+Churn
+0    4138
+1    1496
+Name: count, dtype: int64
+2026-08-07 20:32:30,557 - INFO - 
+__________________________Data Balancing completed successfully__________________________
+
+2026-08-07 20:32:30,557 - INFO - After applying SMOTENC - X_train shape: (6638, 22)
+2026-08-07 20:32:30,557 - INFO - After applying SMOTENC - y_train class distribution:
+Churn
+0    4138
+1    2500
+Name: count, dtype: int64
+2026-08-07 20:32:30,558 - INFO - checking null values:
+
+ tenure                                   0
+MonthlyCharges                           0
+Contract                                 0
+SeniorCitizen_1                          0
+Partner_Yes                              0
+Dependents_Yes                           0
+MultipleLines_Yes                        0
+InternetService_Fiber optic              0
+InternetService_No                       0
+OnlineSecurity_Yes                       0
+OnlineBackup_Yes                         0
+DeviceProtection_Yes                     0
+TechSupport_Yes                          0
+StreamingTV_Yes                          0
+StreamingMovies_Yes                      0
+PaperlessBilling_Yes                     0
+PaymentMethod_Credit card (automatic)    0
+PaymentMethod_Electronic check           0
+PaymentMethod_Mailed check               0
+SIM_BSNL                                 0
+SIM_Jio                                  0
+SIM_Vi                                   0
+dtype: int64

@@ -1,0 +1,38 @@
+2026-08-07 20:32:29,961 - INFO - 
+__________________________Variable transformation is beginning_________________________
+
+2026-08-07 20:32:29,962 - INFO - Before applying variable transformation - Train numerical columns: Index(['tenure', 'MonthlyCharges', 'TotalCharges'], dtype='str')
+, tenure            0
+MonthlyCharges    0
+TotalCharges      0
+dtype: int64 Shape: (5634, 3)
+2026-08-07 20:32:29,963 - INFO - Before applying variable transformation - Test numerical columns:Index(['tenure', 'MonthlyCharges', 'TotalCharges'], dtype='str')
+, tenure            0
+MonthlyCharges    0
+TotalCharges      0
+dtype: int64 Shape: (1409, 3)
+2026-08-07 20:32:29,963 - INFO - 
+---checking skewness:before---
+2026-08-07 20:32:29,963 - INFO - tenure 0.23994628255612013
+2026-08-07 20:32:29,963 - INFO - MonthlyCharges -0.22624795699600828
+2026-08-07 20:32:29,963 - INFO - TotalCharges 0.9561437478398261
+2026-08-07 20:32:29,976 - INFO - 
+__________________________Variable transformation completed successfully_________________________
+
+2026-08-07 20:32:29,976 - INFO - After applying variable transformation - Train numerical columns: Index(['tenure', 'MonthlyCharges', 'TotalCharges_quan'], dtype='str')
+ tenure               0
+MonthlyCharges       0
+TotalCharges_quan    0
+dtype: int64
+ Shape: (5634, 3)
+2026-08-07 20:32:29,977 - INFO - After applying variable transformation - Test numerical columns: Index(['tenure', 'MonthlyCharges', 'TotalCharges_quan'], dtype='str')
+tenure               0
+MonthlyCharges       0
+TotalCharges_quan    0
+dtype: int64
+Shape: (1409, 3)
+2026-08-07 20:32:29,977 - INFO - 
+---checking skewness:after---
+2026-08-07 20:32:29,977 - INFO - tenure 0.23994628255612013
+2026-08-07 20:32:29,977 - INFO - MonthlyCharges -0.22624795699600828
+2026-08-07 20:32:29,977 - INFO - TotalCharges_quan -0.0038884080542526825

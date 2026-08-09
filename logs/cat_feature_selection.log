@@ -1,0 +1,255 @@
+2026-08-07 20:32:30,036 - INFO - 
+__________________________Categorical Feature Selection is beginning_________________________
+
+2026-08-07 20:32:30,037 - INFO - 
+Before applying categorical feature selection - Train categorical columns:
+ Index(['Contract', 'gender_Male', 'SeniorCitizen_1', 'Partner_Yes',
+       'Dependents_Yes', 'PhoneService_Yes', 'MultipleLines_No phone service',
+       'MultipleLines_Yes', 'InternetService_Fiber optic',
+       'InternetService_No', 'OnlineSecurity_No internet service',
+       'OnlineSecurity_Yes', 'OnlineBackup_No internet service',
+       'OnlineBackup_Yes', 'DeviceProtection_No internet service',
+       'DeviceProtection_Yes', 'TechSupport_No internet service',
+       'TechSupport_Yes', 'StreamingTV_No internet service', 'StreamingTV_Yes',
+       'StreamingMovies_No internet service', 'StreamingMovies_Yes',
+       'PaperlessBilling_Yes', 'PaymentMethod_Credit card (automatic)',
+       'PaymentMethod_Electronic check', 'PaymentMethod_Mailed check',
+       'SIM_BSNL', 'SIM_Jio', 'SIM_Vi'],
+      dtype='str')
+, 
+Contract                                 0
+gender_Male                              0
+SeniorCitizen_1                          0
+Partner_Yes                              0
+Dependents_Yes                           0
+PhoneService_Yes                         0
+MultipleLines_No phone service           0
+MultipleLines_Yes                        0
+InternetService_Fiber optic              0
+InternetService_No                       0
+OnlineSecurity_No internet service       0
+OnlineSecurity_Yes                       0
+OnlineBackup_No internet service         0
+OnlineBackup_Yes                         0
+DeviceProtection_No internet service     0
+DeviceProtection_Yes                     0
+TechSupport_No internet service          0
+TechSupport_Yes                          0
+StreamingTV_No internet service          0
+StreamingTV_Yes                          0
+StreamingMovies_No internet service      0
+StreamingMovies_Yes                      0
+PaperlessBilling_Yes                     0
+PaymentMethod_Credit card (automatic)    0
+PaymentMethod_Electronic check           0
+PaymentMethod_Mailed check               0
+SIM_BSNL                                 0
+SIM_Jio                                  0
+SIM_Vi                                   0
+dtype: int64 
+
+Shape: (5634, 29)
+2026-08-07 20:32:30,037 - INFO - 
+Before applying categorical feature selection - Test categorical columns:
+ Index(['Contract', 'gender_Male', 'SeniorCitizen_1', 'Partner_Yes',
+       'Dependents_Yes', 'PhoneService_Yes', 'MultipleLines_No phone service',
+       'MultipleLines_Yes', 'InternetService_Fiber optic',
+       'InternetService_No', 'OnlineSecurity_No internet service',
+       'OnlineSecurity_Yes', 'OnlineBackup_No internet service',
+       'OnlineBackup_Yes', 'DeviceProtection_No internet service',
+       'DeviceProtection_Yes', 'TechSupport_No internet service',
+       'TechSupport_Yes', 'StreamingTV_No internet service', 'StreamingTV_Yes',
+       'StreamingMovies_No internet service', 'StreamingMovies_Yes',
+       'PaperlessBilling_Yes', 'PaymentMethod_Credit card (automatic)',
+       'PaymentMethod_Electronic check', 'PaymentMethod_Mailed check',
+       'SIM_BSNL', 'SIM_Jio', 'SIM_Vi'],
+      dtype='str')
+, 
+Contract                                 0
+gender_Male                              0
+SeniorCitizen_1                          0
+Partner_Yes                              0
+Dependents_Yes                           0
+PhoneService_Yes                         0
+MultipleLines_No phone service           0
+MultipleLines_Yes                        0
+InternetService_Fiber optic              0
+InternetService_No                       0
+OnlineSecurity_No internet service       0
+OnlineSecurity_Yes                       0
+OnlineBackup_No internet service         0
+OnlineBackup_Yes                         0
+DeviceProtection_No internet service     0
+DeviceProtection_Yes                     0
+TechSupport_No internet service          0
+TechSupport_Yes                          0
+StreamingTV_No internet service          0
+StreamingTV_Yes                          0
+StreamingMovies_No internet service      0
+StreamingMovies_Yes                      0
+PaperlessBilling_Yes                     0
+PaymentMethod_Credit card (automatic)    0
+PaymentMethod_Electronic check           0
+PaymentMethod_Mailed check               0
+SIM_BSNL                                 0
+SIM_Jio                                  0
+SIM_Vi                                   0
+dtype: int64 
+
+Shape: (1409, 29)
+2026-08-07 20:32:30,037 - INFO - 
+___________Applying Chi-Square Test for categorical feature selection____________
+
+2026-08-07 20:32:30,046 - INFO - 
+Chi-Square Test Results:
+                                  cat_col   chi_score        pvalues
+0                                Contract  873.211647  6.537090e-192
+1                             gender_Male    0.377925   5.387158e-01
+2                         SeniorCitizen_1  102.275240   4.831939e-24
+3                             Partner_Yes   58.775844   1.766973e-14
+4                          Dependents_Yes  104.146764   1.878713e-24
+5                        PhoneService_Yes    0.043591   8.346163e-01
+6          MultipleLines_No phone service    0.401322   5.264072e-01
+7                       MultipleLines_Yes    4.240435   3.947206e-02
+8             InternetService_Fiber optic  286.338882   3.121031e-64
+9                      InternetService_No  222.180842   3.024801e-50
+10     OnlineSecurity_No internet service  222.180842   3.024801e-50
+11                     OnlineSecurity_Yes  119.252526   9.221060e-28
+12       OnlineBackup_No internet service  222.180842   3.024801e-50
+13                       OnlineBackup_Yes   24.277148   8.342293e-07
+14   DeviceProtection_No internet service  222.180842   3.024801e-50
+15                   DeviceProtection_Yes   14.833141   1.174533e-04
+16        TechSupport_No internet service  222.180842   3.024801e-50
+17                        TechSupport_Yes  106.046669   7.201899e-25
+18        StreamingTV_No internet service  222.180842   3.024801e-50
+19                        StreamingTV_Yes   12.486572   4.098877e-04
+20    StreamingMovies_No internet service  222.180842   3.024801e-50
+21                    StreamingMovies_Yes   14.429373   1.455148e-04
+22                   PaperlessBilling_Yes   84.520367   3.802772e-20
+23  PaymentMethod_Credit card (automatic)   80.516452   2.882947e-19
+24         PaymentMethod_Electronic check  328.970764   1.610488e-73
+25             PaymentMethod_Mailed check   37.176717   1.078943e-09
+26                               SIM_BSNL    0.039204   8.430444e-01
+27                                SIM_Jio    0.063857   8.005001e-01
+28                                 SIM_Vi    2.830147   9.250986e-02
+2026-08-07 20:32:30,046 - INFO - 
+________Categorical features selected for removal (p-value >= 0.05):_______________
+2026-08-07 20:32:30,046 - INFO - gender_Male
+2026-08-07 20:32:30,046 - INFO - PhoneService_Yes
+2026-08-07 20:32:30,046 - INFO - MultipleLines_No phone service
+2026-08-07 20:32:30,047 - INFO - 
+____________After removing categorical features with p-value >= 0.05:_____________
+2026-08-07 20:32:30,047 - INFO - 
+Remaining train categorical columns:
+Index(['Contract', 'SeniorCitizen_1', 'Partner_Yes', 'Dependents_Yes',
+       'MultipleLines_Yes', 'InternetService_Fiber optic',
+       'InternetService_No', 'OnlineSecurity_No internet service',
+       'OnlineSecurity_Yes', 'OnlineBackup_No internet service',
+       'OnlineBackup_Yes', 'DeviceProtection_No internet service',
+       'DeviceProtection_Yes', 'TechSupport_No internet service',
+       'TechSupport_Yes', 'StreamingTV_No internet service', 'StreamingTV_Yes',
+       'StreamingMovies_No internet service', 'StreamingMovies_Yes',
+       'PaperlessBilling_Yes', 'PaymentMethod_Credit card (automatic)',
+       'PaymentMethod_Electronic check', 'PaymentMethod_Mailed check',
+       'SIM_BSNL', 'SIM_Jio', 'SIM_Vi'],
+      dtype='str')
+
+Shape: (5634, 26)
+2026-08-07 20:32:30,047 - INFO - 
+Remaining test categorical columns:
+Index(['Contract', 'SeniorCitizen_1', 'Partner_Yes', 'Dependents_Yes',
+       'MultipleLines_Yes', 'InternetService_Fiber optic',
+       'InternetService_No', 'OnlineSecurity_No internet service',
+       'OnlineSecurity_Yes', 'OnlineBackup_No internet service',
+       'OnlineBackup_Yes', 'DeviceProtection_No internet service',
+       'DeviceProtection_Yes', 'TechSupport_No internet service',
+       'TechSupport_Yes', 'StreamingTV_No internet service', 'StreamingTV_Yes',
+       'StreamingMovies_No internet service', 'StreamingMovies_Yes',
+       'PaperlessBilling_Yes', 'PaymentMethod_Credit card (automatic)',
+       'PaymentMethod_Electronic check', 'PaymentMethod_Mailed check',
+       'SIM_BSNL', 'SIM_Jio', 'SIM_Vi'],
+      dtype='str')
+
+Shape: (1409, 26)
+2026-08-07 20:32:30,060 - INFO - 
+_______________Duplicate categorical columns identified for removal:________________
+
+2026-08-07 20:32:30,060 - INFO - 
+['OnlineSecurity_No internet service', 'OnlineBackup_No internet service', 'DeviceProtection_No internet service', 'TechSupport_No internet service', 'StreamingTV_No internet service', 'StreamingMovies_No internet service']
+2026-08-07 20:32:30,060 - INFO - 
+_______________After removing duplicate categorical columns:________________
+2026-08-07 20:32:30,060 - INFO - 
+__________________________Categorical Feature Selection Completed__________________________
+
+2026-08-07 20:32:30,061 - INFO - 
+Remaining train categorical columns:
+Index(['Contract', 'SeniorCitizen_1', 'Partner_Yes', 'Dependents_Yes',
+       'MultipleLines_Yes', 'InternetService_Fiber optic',
+       'InternetService_No', 'OnlineSecurity_Yes', 'OnlineBackup_Yes',
+       'DeviceProtection_Yes', 'TechSupport_Yes', 'StreamingTV_Yes',
+       'StreamingMovies_Yes', 'PaperlessBilling_Yes',
+       'PaymentMethod_Credit card (automatic)',
+       'PaymentMethod_Electronic check', 'PaymentMethod_Mailed check',
+       'SIM_BSNL', 'SIM_Jio', 'SIM_Vi'],
+      dtype='str')
+
+
+Contract                                 0
+SeniorCitizen_1                          0
+Partner_Yes                              0
+Dependents_Yes                           0
+MultipleLines_Yes                        0
+InternetService_Fiber optic              0
+InternetService_No                       0
+OnlineSecurity_Yes                       0
+OnlineBackup_Yes                         0
+DeviceProtection_Yes                     0
+TechSupport_Yes                          0
+StreamingTV_Yes                          0
+StreamingMovies_Yes                      0
+PaperlessBilling_Yes                     0
+PaymentMethod_Credit card (automatic)    0
+PaymentMethod_Electronic check           0
+PaymentMethod_Mailed check               0
+SIM_BSNL                                 0
+SIM_Jio                                  0
+SIM_Vi                                   0
+dtype: int64 
+
+Shape: (5634, 20)
+2026-08-07 20:32:30,062 - INFO - 
+Remaining test categorical columns:
+Index(['Contract', 'SeniorCitizen_1', 'Partner_Yes', 'Dependents_Yes',
+       'MultipleLines_Yes', 'InternetService_Fiber optic',
+       'InternetService_No', 'OnlineSecurity_Yes', 'OnlineBackup_Yes',
+       'DeviceProtection_Yes', 'TechSupport_Yes', 'StreamingTV_Yes',
+       'StreamingMovies_Yes', 'PaperlessBilling_Yes',
+       'PaymentMethod_Credit card (automatic)',
+       'PaymentMethod_Electronic check', 'PaymentMethod_Mailed check',
+       'SIM_BSNL', 'SIM_Jio', 'SIM_Vi'],
+      dtype='str')
+
+
+Contract                                 0
+SeniorCitizen_1                          0
+Partner_Yes                              0
+Dependents_Yes                           0
+MultipleLines_Yes                        0
+InternetService_Fiber optic              0
+InternetService_No                       0
+OnlineSecurity_Yes                       0
+OnlineBackup_Yes                         0
+DeviceProtection_Yes                     0
+TechSupport_Yes                          0
+StreamingTV_Yes                          0
+StreamingMovies_Yes                      0
+PaperlessBilling_Yes                     0
+PaymentMethod_Credit card (automatic)    0
+PaymentMethod_Electronic check           0
+PaymentMethod_Mailed check               0
+SIM_BSNL                                 0
+SIM_Jio                                  0
+SIM_Vi                                   0
+dtype: int64 
+
+Shape: (1409, 20)

@@ -1,0 +1,878 @@
+2026-08-07 20:32:29,892 - INFO - Saving Final Model
+2026-08-07 20:32:29,916 - INFO - Displays the first 5 rows of the dataset.
+   customerID  gender  SeniorCitizen Partner  ...              PaymentMethod  MonthlyCharges TotalCharges Churn
+0  7590-VHVEG  Female              0     Yes  ...           Electronic check           29.85        29.85    No
+1  5575-GNVDE    Male              0      No  ...               Mailed check           56.95       1889.5    No
+2  3668-QPYBK    Male              0      No  ...               Mailed check           53.85       108.15   Yes
+3  7795-CFOCW    Male              0      No  ...  Bank transfer (automatic)           42.30      1840.75    No
+4  9237-HQITU  Female              0      No  ...           Electronic check           70.70       151.65   Yes
+
+[5 rows x 21 columns]
+
+2026-08-07 20:32:29,916 - INFO - the dataset shape is (7043, 21)
+
+2026-08-07 20:32:29,916 - INFO - Check column namesIndex(['customerID', 'gender', 'SeniorCitizen', 'Partner', 'Dependents',
+       'tenure', 'PhoneService', 'MultipleLines', 'InternetService',
+       'OnlineSecurity', 'OnlineBackup', 'DeviceProtection', 'TechSupport',
+       'StreamingTV', 'StreamingMovies', 'Contract', 'PaperlessBilling',
+       'PaymentMethod', 'MonthlyCharges', 'TotalCharges', 'Churn'],
+      dtype='str')
+
+2026-08-07 20:32:29,916 - INFO - dataset information 
+
+2026-08-07 20:32:29,922 - INFO - <class 'pandas.DataFrame'>
+RangeIndex: 7043 entries, 0 to 7042
+Data columns (total 21 columns):
+ #   Column            Non-Null Count  Dtype  
+---  ------            --------------  -----  
+ 0   customerID        7043 non-null   str    
+ 1   gender            7043 non-null   str    
+ 2   SeniorCitizen     7043 non-null   int64  
+ 3   Partner           7043 non-null   str    
+ 4   Dependents        7043 non-null   str    
+ 5   tenure            7043 non-null   int64  
+ 6   PhoneService      7043 non-null   str    
+ 7   MultipleLines     7043 non-null   str    
+ 8   InternetService   7043 non-null   str    
+ 9   OnlineSecurity    7043 non-null   str    
+ 10  OnlineBackup      7043 non-null   str    
+ 11  DeviceProtection  7043 non-null   str    
+ 12  TechSupport       7043 non-null   str    
+ 13  StreamingTV       7043 non-null   str    
+ 14  StreamingMovies   7043 non-null   str    
+ 15  Contract          7043 non-null   str    
+ 16  PaperlessBilling  7043 non-null   str    
+ 17  PaymentMethod     7043 non-null   str    
+ 18  MonthlyCharges    7043 non-null   float64
+ 19  TotalCharges      7043 non-null   str    
+ 20  Churn             7043 non-null   str    
+dtypes: float64(1), int64(2), str(18)
+memory usage: 1.1 MB
+
+2026-08-07 20:32:29,922 - INFO - ____________________convert string into numerical data ______________________
+2026-08-07 20:32:29,924 - INFO - after converting string data into numeric :
+TotalCharges is float64
+
+2026-08-07 20:32:29,926 - INFO - checking how many times each unique value appears in the Churn column
+2026-08-07 20:32:29,926 - INFO - Churn
+No     5174
+Yes    1869
+Name: count, dtype: int64
+2026-08-07 20:32:29,927 - INFO - 
+ Now checking updated data set after removing customer id and adding new column SIM  :
+ 
+2026-08-07 20:32:29,931 - INFO - <class 'pandas.DataFrame'>
+RangeIndex: 7043 entries, 0 to 7042
+Data columns (total 21 columns):
+ #   Column            Non-Null Count  Dtype  
+---  ------            --------------  -----  
+ 0   gender            7043 non-null   str    
+ 1   SeniorCitizen     7043 non-null   str    
+ 2   Partner           7043 non-null   str    
+ 3   Dependents        7043 non-null   str    
+ 4   tenure            7043 non-null   int64  
+ 5   PhoneService      7043 non-null   str    
+ 6   MultipleLines     7043 non-null   str    
+ 7   InternetService   7043 non-null   str    
+ 8   OnlineSecurity    7043 non-null   str    
+ 9   OnlineBackup      7043 non-null   str    
+ 10  DeviceProtection  7043 non-null   str    
+ 11  TechSupport       7043 non-null   str    
+ 12  StreamingTV       7043 non-null   str    
+ 13  StreamingMovies   7043 non-null   str    
+ 14  Contract          7043 non-null   str    
+ 15  PaperlessBilling  7043 non-null   str    
+ 16  PaymentMethod     7043 non-null   str    
+ 17  MonthlyCharges    7043 non-null   float64
+ 18  TotalCharges      7032 non-null   float64
+ 19  Churn             7043 non-null   int64  
+ 20  SIM               7043 non-null   str    
+dtypes: float64(2), int64(2), str(17)
+memory usage: 1.1 MB
+
+2026-08-07 20:32:29,932 - INFO - Checking null values :
+
+2026-08-07 20:32:29,935 - INFO - gender               0
+SeniorCitizen        0
+Partner              0
+Dependents           0
+tenure               0
+PhoneService         0
+MultipleLines        0
+InternetService      0
+OnlineSecurity       0
+OnlineBackup         0
+DeviceProtection     0
+TechSupport          0
+StreamingTV          0
+StreamingMovies      0
+Contract             0
+PaperlessBilling     0
+PaymentMethod        0
+MonthlyCharges       0
+TotalCharges        11
+Churn                0
+SIM                  0
+dtype: int64
+2026-08-07 20:32:29,935 - INFO - __________________Splitting data into Dependent and Independent columns _________________
+2026-08-07 20:32:29,935 - INFO -  independent columns x shape 
+ (7043, 20)
+ independent columns names in  X :
+ Index(['gender', 'SeniorCitizen', 'Partner', 'Dependents', 'tenure',
+       'PhoneService', 'MultipleLines', 'InternetService', 'OnlineSecurity',
+       'OnlineBackup', 'DeviceProtection', 'TechSupport', 'StreamingTV',
+       'StreamingMovies', 'Contract', 'PaperlessBilling', 'PaymentMethod',
+       'MonthlyCharges', 'TotalCharges', 'SIM'],
+      dtype='str')
+2026-08-07 20:32:29,935 - INFO - dependent columns :(7043,)
+
+2026-08-07 20:32:29,935 - INFO - split the data into train and test sets before preprocessing to prevent data leakage
+2026-08-07 20:32:29,938 - INFO - training data set shape of x_train and y_train : (5634, 20) and (5634,)
+2026-08-07 20:32:29,938 - INFO - testing data set shape of x_test and y_test : (1409, 20) and (1409,)
+
+2026-08-07 20:32:29,938 - INFO - _______________________MISSING VALUES HANDLING__________________________
+
+2026-08-07 20:32:29,940 - INFO - Before applying missing value handling techniques to the training data. 
+gender               0
+SeniorCitizen        0
+Partner              0
+Dependents           0
+tenure               0
+PhoneService         0
+MultipleLines        0
+InternetService      0
+OnlineSecurity       0
+OnlineBackup         0
+DeviceProtection     0
+TechSupport          0
+StreamingTV          0
+StreamingMovies      0
+Contract             0
+PaperlessBilling     0
+PaymentMethod        0
+MonthlyCharges       0
+TotalCharges        10
+SIM                  0
+dtype: int64
+2026-08-07 20:32:29,942 - INFO - Before applying missing value handling techniques to the testing data. 
+gender              0
+SeniorCitizen       0
+Partner             0
+Dependents          0
+tenure              0
+PhoneService        0
+MultipleLines       0
+InternetService     0
+OnlineSecurity      0
+OnlineBackup        0
+DeviceProtection    0
+TechSupport         0
+StreamingTV         0
+StreamingMovies     0
+Contract            0
+PaperlessBilling    0
+PaymentMethod       0
+MonthlyCharges      0
+TotalCharges        1
+SIM                 0
+dtype: int64
+2026-08-07 20:32:29,942 - INFO - (5634, 20)
+2026-08-07 20:32:29,942 - INFO - (1409, 20)
+2026-08-07 20:32:29,958 - INFO - After applying missing value handling techniques to the training data. 
+gender              0
+SeniorCitizen       0
+Partner             0
+Dependents          0
+tenure              0
+PhoneService        0
+MultipleLines       0
+InternetService     0
+OnlineSecurity      0
+OnlineBackup        0
+DeviceProtection    0
+TechSupport         0
+StreamingTV         0
+StreamingMovies     0
+Contract            0
+PaperlessBilling    0
+PaymentMethod       0
+MonthlyCharges      0
+TotalCharges        0
+SIM                 0
+dtype: int64
+2026-08-07 20:32:29,959 - INFO - After applying missing value handling techniques to the testing data. 
+gender              0
+SeniorCitizen       0
+Partner             0
+Dependents          0
+tenure              0
+PhoneService        0
+MultipleLines       0
+InternetService     0
+OnlineSecurity      0
+OnlineBackup        0
+DeviceProtection    0
+TechSupport         0
+StreamingTV         0
+StreamingMovies     0
+Contract            0
+PaperlessBilling    0
+PaymentMethod       0
+MonthlyCharges      0
+TotalCharges        0
+SIM                 0
+dtype: int64
+2026-08-07 20:32:29,959 - INFO - (5634, 20)
+2026-08-07 20:32:29,959 - INFO - (1409, 20)
+2026-08-07 20:32:29,959 - INFO - _________________missing values handling completed_________________________
+
+2026-08-07 20:32:29,960 - INFO - ================ Splitting the data into categorical and numerical data =================
+2026-08-07 20:32:29,960 - INFO - Before splitting the Train columns Index(['gender', 'SeniorCitizen', 'Partner', 'Dependents', 'tenure',
+       'PhoneService', 'MultipleLines', 'InternetService', 'OnlineSecurity',
+       'OnlineBackup', 'DeviceProtection', 'TechSupport', 'StreamingTV',
+       'StreamingMovies', 'Contract', 'PaperlessBilling', 'PaymentMethod',
+       'MonthlyCharges', 'TotalCharges', 'SIM'],
+      dtype='str')
+2026-08-07 20:32:29,960 - INFO - Before splitting the Test columns Index(['gender', 'SeniorCitizen', 'Partner', 'Dependents', 'tenure',
+       'PhoneService', 'MultipleLines', 'InternetService', 'OnlineSecurity',
+       'OnlineBackup', 'DeviceProtection', 'TechSupport', 'StreamingTV',
+       'StreamingMovies', 'Contract', 'PaperlessBilling', 'PaymentMethod',
+       'MonthlyCharges', 'TotalCharges', 'SIM'],
+      dtype='str')
+
+2026-08-07 20:32:29,960 - INFO - 
+After splitting the Train numerical columns Index(['tenure', 'MonthlyCharges', 'TotalCharges'], dtype='str') : 
+ (5634, 3)
+2026-08-07 20:32:29,960 - INFO - 
+After splitting the Train categorical  columns Index(['gender', 'SeniorCitizen', 'Partner', 'Dependents', 'PhoneService',
+       'MultipleLines', 'InternetService', 'OnlineSecurity', 'OnlineBackup',
+       'DeviceProtection', 'TechSupport', 'StreamingTV', 'StreamingMovies',
+       'Contract', 'PaperlessBilling', 'PaymentMethod', 'SIM'],
+      dtype='str') : 
+ (5634, 17)
+2026-08-07 20:32:29,960 - INFO - 
+After splitting the Test numerical columns Index(['tenure', 'MonthlyCharges', 'TotalCharges'], dtype='str') : 
+ (1409, 3)
+2026-08-07 20:32:29,960 - INFO - 
+After splitting the Test categorical  columns Index(['gender', 'SeniorCitizen', 'Partner', 'Dependents', 'PhoneService',
+       'MultipleLines', 'InternetService', 'OnlineSecurity', 'OnlineBackup',
+       'DeviceProtection', 'TechSupport', 'StreamingTV', 'StreamingMovies',
+       'Contract', 'PaperlessBilling', 'PaymentMethod', 'SIM'],
+      dtype='str') : 
+ (1409, 17)
+2026-08-07 20:32:29,960 - INFO - ____________Data successfully split into categorical and numerical columns_________
+2026-08-07 20:32:29,960 - INFO - 
+__________________________Variable transformation is beginning_________________________
+
+2026-08-07 20:32:29,961 - INFO - Before applying variable transformation - Train numerical columns: Index(['tenure', 'MonthlyCharges', 'TotalCharges'], dtype='str')
+, tenure            0
+MonthlyCharges    0
+TotalCharges      0
+dtype: int64 Shape: (5634, 3)
+2026-08-07 20:32:29,961 - INFO - Before applying variable transformation - Test numerical columns:Index(['tenure', 'MonthlyCharges', 'TotalCharges'], dtype='str')
+, tenure            0
+MonthlyCharges    0
+TotalCharges      0
+dtype: int64 Shape: (1409, 3)
+2026-08-07 20:32:29,977 - INFO - 
+__________________________Variable transformation completed successfully_________________________
+
+2026-08-07 20:32:29,978 - INFO - After applying variable transformation - Train numerical columns: Index(['tenure', 'MonthlyCharges', 'TotalCharges_quan'], dtype='str')
+ tenure               0
+MonthlyCharges       0
+TotalCharges_quan    0
+dtype: int64
+ Shape: (5634, 3)
+2026-08-07 20:32:29,978 - INFO - After applying variable transformation - Test numerical columns: Index(['tenure', 'MonthlyCharges', 'TotalCharges_quan'], dtype='str')
+tenure               0
+MonthlyCharges       0
+TotalCharges_quan    0
+dtype: int64
+Shape: (1409, 3)
+2026-08-07 20:32:29,978 - INFO - 
+__________________________Outlier handling is beginning_________________________
+
+2026-08-07 20:32:29,979 - INFO - Before applying outlier handling - Train numerical columns: Index(['tenure', 'MonthlyCharges', 'TotalCharges_quan'], dtype='str')
+, tenure               0
+MonthlyCharges       0
+TotalCharges_quan    0
+dtype: int64 Shape: (5634, 3)
+2026-08-07 20:32:29,979 - INFO - Before applying outlier handling - Test numerical columns: Index(['tenure', 'MonthlyCharges', 'TotalCharges_quan'], dtype='str')
+, tenure               0
+MonthlyCharges       0
+TotalCharges_quan    0
+dtype: int64 Shape: (1409, 3)
+2026-08-07 20:32:29,988 - INFO - 
+__________________________Outlier handling completed successfully_________________________
+
+2026-08-07 20:32:29,988 - INFO - After applying outlier handling - Train numerical columns: Index(['tenure', 'MonthlyCharges', 'TotalCharges_quan_iqr'], dtype='str')
+, tenure                   0
+MonthlyCharges           0
+TotalCharges_quan_iqr    0
+dtype: int64 Shape: (5634, 3)
+2026-08-07 20:32:29,989 - INFO - After applying outlier handling - Test numerical columns: Index(['tenure', 'MonthlyCharges', 'TotalCharges_quan_iqr'], dtype='str')
+, tenure                   0
+MonthlyCharges           0
+TotalCharges_quan_iqr    0
+dtype: int64 Shape: (1409, 3)
+2026-08-07 20:32:29,989 - INFO - 
+__________________________Feature selection is beginning_________________________
+
+2026-08-07 20:32:29,990 - INFO - Before applying feature selection - Train numerical columns: Index(['tenure', 'MonthlyCharges', 'TotalCharges_quan_iqr'], dtype='str')
+, tenure                   0
+MonthlyCharges           0
+TotalCharges_quan_iqr    0
+dtype: int64 Shape: (5634, 3)
+2026-08-07 20:32:29,990 - INFO - Before applying feature selection - Test numerical columns: Index(['tenure', 'MonthlyCharges', 'TotalCharges_quan_iqr'], dtype='str')
+, tenure                   0
+MonthlyCharges           0
+TotalCharges_quan_iqr    0
+dtype: int64 Shape: (1409, 3)
+2026-08-07 20:32:29,995 - INFO - 
+__________________________Feature selection completed successfully_________________________
+
+2026-08-07 20:32:29,996 - INFO - After applying feature selection - Train numerical columns: Index(['tenure', 'MonthlyCharges'], dtype='str')
+, tenure            0
+MonthlyCharges    0
+dtype: int64 Shape: (5634, 2)
+2026-08-07 20:32:29,996 - INFO - After applying feature selection - Test numerical columns: Index(['tenure', 'MonthlyCharges'], dtype='str')
+, tenure            0
+MonthlyCharges    0
+dtype: int64 Shape: (1409, 2)
+2026-08-07 20:32:29,996 - INFO - 
+ Before training data is :
+
+2026-08-07 20:32:29,998 - INFO - 
+      tenure  MonthlyCharges
+2142      21           64.85
+1623      54           97.20
+6074       1           23.45
+1362       4           70.20
+6754       0           61.90
+2026-08-07 20:32:29,998 - INFO - 
+ Before testing data is :
+
+2026-08-07 20:32:30,000 - INFO - 
+      tenure  MonthlyCharges
+185        1           24.80
+2715      41           25.25
+3825      52           19.35
+1807       1           76.35
+132       67           50.55
+2026-08-07 20:32:30,001 - INFO - ____________________________After applying StandardScaler - Train numerical columns:___________________
+
+2026-08-07 20:32:30,003 - INFO - 
+     tenure  MonthlyCharges
+0 -0.465683       -0.000474
+1  0.885537        1.074754
+2 -1.284605       -1.376499
+3 -1.161766        0.177346
+4 -1.325551       -0.098524
+2026-08-07 20:32:30,003 - INFO - 
+Index(['tenure', 'MonthlyCharges'], dtype='str')
+
+2026-08-07 20:32:30,004 - INFO - 
+tenure            0
+MonthlyCharges    0
+dtype: int64
+
+2026-08-07 20:32:30,004 - INFO - Shape: (5634, 2)
+2026-08-07 20:32:30,004 - INFO - _________________________________After applying StandardScaler - Test numerical columns:___________________________
+
+2026-08-07 20:32:30,006 - INFO - 
+     tenure  MonthlyCharges
+0 -1.284605       -1.331629
+1  0.353238       -1.316672
+2  0.803645       -1.512772
+3 -1.284605        0.381756
+4  1.417836       -0.475768
+2026-08-07 20:32:30,006 - INFO - 
+Index(['tenure', 'MonthlyCharges'], dtype='str')
+
+2026-08-07 20:32:30,006 - INFO - 
+tenure            0
+MonthlyCharges    0
+dtype: int64
+
+2026-08-07 20:32:30,007 - INFO - Shape: (1409, 2)
+2026-08-07 20:32:30,007 - INFO - StandardScaler saved successfully as 'scaler.pkl'
+2026-08-07 20:32:30,007 - INFO - 
+__________________________Categorical to Numerical Encoding is beginning_________________________
+
+2026-08-07 20:32:30,010 - INFO - 
+Before applying categorical to numerical encoding - Train categorical columns:
+ Index(['gender', 'SeniorCitizen', 'Partner', 'Dependents', 'PhoneService',
+       'MultipleLines', 'InternetService', 'OnlineSecurity', 'OnlineBackup',
+       'DeviceProtection', 'TechSupport', 'StreamingTV', 'StreamingMovies',
+       'Contract', 'PaperlessBilling', 'PaymentMethod', 'SIM'],
+      dtype='str')
+, 
+gender              0
+SeniorCitizen       0
+Partner             0
+Dependents          0
+PhoneService        0
+MultipleLines       0
+InternetService     0
+OnlineSecurity      0
+OnlineBackup        0
+DeviceProtection    0
+TechSupport         0
+StreamingTV         0
+StreamingMovies     0
+Contract            0
+PaperlessBilling    0
+PaymentMethod       0
+SIM                 0
+dtype: int64 
+
+Shape: (5634, 17)
+2026-08-07 20:32:30,011 - INFO - 
+Before applying categorical to numerical encoding - Test categorical columns: 
+Index(['gender', 'SeniorCitizen', 'Partner', 'Dependents', 'PhoneService',
+       'MultipleLines', 'InternetService', 'OnlineSecurity', 'OnlineBackup',
+       'DeviceProtection', 'TechSupport', 'StreamingTV', 'StreamingMovies',
+       'Contract', 'PaperlessBilling', 'PaymentMethod', 'SIM'],
+      dtype='str')
+, 
+gender              0
+SeniorCitizen       0
+Partner             0
+Dependents          0
+PhoneService        0
+MultipleLines       0
+InternetService     0
+OnlineSecurity      0
+OnlineBackup        0
+DeviceProtection    0
+TechSupport         0
+StreamingTV         0
+StreamingMovies     0
+Contract            0
+PaperlessBilling    0
+PaymentMethod       0
+SIM                 0
+dtype: int64 
+
+Shape: (1409, 17)
+2026-08-07 20:32:30,033 - INFO - 
+__________________________Categorical to Numerical Encoding has been completed_________________________
+
+2026-08-07 20:32:30,033 - INFO - 
+After applying categorical to numerical encoding - Train categorical columns:
+ Index(['Contract', 'gender_Male', 'SeniorCitizen_1', 'Partner_Yes',
+       'Dependents_Yes', 'PhoneService_Yes', 'MultipleLines_No phone service',
+       'MultipleLines_Yes', 'InternetService_Fiber optic',
+       'InternetService_No', 'OnlineSecurity_No internet service',
+       'OnlineSecurity_Yes', 'OnlineBackup_No internet service',
+       'OnlineBackup_Yes', 'DeviceProtection_No internet service',
+       'DeviceProtection_Yes', 'TechSupport_No internet service',
+       'TechSupport_Yes', 'StreamingTV_No internet service', 'StreamingTV_Yes',
+       'StreamingMovies_No internet service', 'StreamingMovies_Yes',
+       'PaperlessBilling_Yes', 'PaymentMethod_Credit card (automatic)',
+       'PaymentMethod_Electronic check', 'PaymentMethod_Mailed check',
+       'SIM_BSNL', 'SIM_Jio', 'SIM_Vi'],
+      dtype='str')
+, 
+Contract                                 0
+gender_Male                              0
+SeniorCitizen_1                          0
+Partner_Yes                              0
+Dependents_Yes                           0
+PhoneService_Yes                         0
+MultipleLines_No phone service           0
+MultipleLines_Yes                        0
+InternetService_Fiber optic              0
+InternetService_No                       0
+OnlineSecurity_No internet service       0
+OnlineSecurity_Yes                       0
+OnlineBackup_No internet service         0
+OnlineBackup_Yes                         0
+DeviceProtection_No internet service     0
+DeviceProtection_Yes                     0
+TechSupport_No internet service          0
+TechSupport_Yes                          0
+StreamingTV_No internet service          0
+StreamingTV_Yes                          0
+StreamingMovies_No internet service      0
+StreamingMovies_Yes                      0
+PaperlessBilling_Yes                     0
+PaymentMethod_Credit card (automatic)    0
+PaymentMethod_Electronic check           0
+PaymentMethod_Mailed check               0
+SIM_BSNL                                 0
+SIM_Jio                                  0
+SIM_Vi                                   0
+dtype: int64 
+
+Shape: (5634, 29)
+2026-08-07 20:32:30,034 - INFO - 
+After applying categorical to numerical encoding - Test categorical columns: 
+Index(['Contract', 'gender_Male', 'SeniorCitizen_1', 'Partner_Yes',
+       'Dependents_Yes', 'PhoneService_Yes', 'MultipleLines_No phone service',
+       'MultipleLines_Yes', 'InternetService_Fiber optic',
+       'InternetService_No', 'OnlineSecurity_No internet service',
+       'OnlineSecurity_Yes', 'OnlineBackup_No internet service',
+       'OnlineBackup_Yes', 'DeviceProtection_No internet service',
+       'DeviceProtection_Yes', 'TechSupport_No internet service',
+       'TechSupport_Yes', 'StreamingTV_No internet service', 'StreamingTV_Yes',
+       'StreamingMovies_No internet service', 'StreamingMovies_Yes',
+       'PaperlessBilling_Yes', 'PaymentMethod_Credit card (automatic)',
+       'PaymentMethod_Electronic check', 'PaymentMethod_Mailed check',
+       'SIM_BSNL', 'SIM_Jio', 'SIM_Vi'],
+      dtype='str')
+, 
+Contract                                 0
+gender_Male                              0
+SeniorCitizen_1                          0
+Partner_Yes                              0
+Dependents_Yes                           0
+PhoneService_Yes                         0
+MultipleLines_No phone service           0
+MultipleLines_Yes                        0
+InternetService_Fiber optic              0
+InternetService_No                       0
+OnlineSecurity_No internet service       0
+OnlineSecurity_Yes                       0
+OnlineBackup_No internet service         0
+OnlineBackup_Yes                         0
+DeviceProtection_No internet service     0
+DeviceProtection_Yes                     0
+TechSupport_No internet service          0
+TechSupport_Yes                          0
+StreamingTV_No internet service          0
+StreamingTV_Yes                          0
+StreamingMovies_No internet service      0
+StreamingMovies_Yes                      0
+PaperlessBilling_Yes                     0
+PaymentMethod_Credit card (automatic)    0
+PaymentMethod_Electronic check           0
+PaymentMethod_Mailed check               0
+SIM_BSNL                                 0
+SIM_Jio                                  0
+SIM_Vi                                   0
+dtype: int64 
+
+Shape: (1409, 29)
+2026-08-07 20:32:30,034 - INFO - 
+__________________________Categorical Feature Selection is beginning_________________________
+
+2026-08-07 20:32:30,035 - INFO - 
+Before applying categorical feature selection - Train categorical columns:
+ Index(['Contract', 'gender_Male', 'SeniorCitizen_1', 'Partner_Yes',
+       'Dependents_Yes', 'PhoneService_Yes', 'MultipleLines_No phone service',
+       'MultipleLines_Yes', 'InternetService_Fiber optic',
+       'InternetService_No', 'OnlineSecurity_No internet service',
+       'OnlineSecurity_Yes', 'OnlineBackup_No internet service',
+       'OnlineBackup_Yes', 'DeviceProtection_No internet service',
+       'DeviceProtection_Yes', 'TechSupport_No internet service',
+       'TechSupport_Yes', 'StreamingTV_No internet service', 'StreamingTV_Yes',
+       'StreamingMovies_No internet service', 'StreamingMovies_Yes',
+       'PaperlessBilling_Yes', 'PaymentMethod_Credit card (automatic)',
+       'PaymentMethod_Electronic check', 'PaymentMethod_Mailed check',
+       'SIM_BSNL', 'SIM_Jio', 'SIM_Vi'],
+      dtype='str')
+, 
+Contract                                 0
+gender_Male                              0
+SeniorCitizen_1                          0
+Partner_Yes                              0
+Dependents_Yes                           0
+PhoneService_Yes                         0
+MultipleLines_No phone service           0
+MultipleLines_Yes                        0
+InternetService_Fiber optic              0
+InternetService_No                       0
+OnlineSecurity_No internet service       0
+OnlineSecurity_Yes                       0
+OnlineBackup_No internet service         0
+OnlineBackup_Yes                         0
+DeviceProtection_No internet service     0
+DeviceProtection_Yes                     0
+TechSupport_No internet service          0
+TechSupport_Yes                          0
+StreamingTV_No internet service          0
+StreamingTV_Yes                          0
+StreamingMovies_No internet service      0
+StreamingMovies_Yes                      0
+PaperlessBilling_Yes                     0
+PaymentMethod_Credit card (automatic)    0
+PaymentMethod_Electronic check           0
+PaymentMethod_Mailed check               0
+SIM_BSNL                                 0
+SIM_Jio                                  0
+SIM_Vi                                   0
+dtype: int64 
+
+Shape: (5634, 29)
+2026-08-07 20:32:30,036 - INFO - 
+Before applying categorical feature selection - Test categorical columns:
+ Index(['Contract', 'gender_Male', 'SeniorCitizen_1', 'Partner_Yes',
+       'Dependents_Yes', 'PhoneService_Yes', 'MultipleLines_No phone service',
+       'MultipleLines_Yes', 'InternetService_Fiber optic',
+       'InternetService_No', 'OnlineSecurity_No internet service',
+       'OnlineSecurity_Yes', 'OnlineBackup_No internet service',
+       'OnlineBackup_Yes', 'DeviceProtection_No internet service',
+       'DeviceProtection_Yes', 'TechSupport_No internet service',
+       'TechSupport_Yes', 'StreamingTV_No internet service', 'StreamingTV_Yes',
+       'StreamingMovies_No internet service', 'StreamingMovies_Yes',
+       'PaperlessBilling_Yes', 'PaymentMethod_Credit card (automatic)',
+       'PaymentMethod_Electronic check', 'PaymentMethod_Mailed check',
+       'SIM_BSNL', 'SIM_Jio', 'SIM_Vi'],
+      dtype='str')
+, 
+Contract                                 0
+gender_Male                              0
+SeniorCitizen_1                          0
+Partner_Yes                              0
+Dependents_Yes                           0
+PhoneService_Yes                         0
+MultipleLines_No phone service           0
+MultipleLines_Yes                        0
+InternetService_Fiber optic              0
+InternetService_No                       0
+OnlineSecurity_No internet service       0
+OnlineSecurity_Yes                       0
+OnlineBackup_No internet service         0
+OnlineBackup_Yes                         0
+DeviceProtection_No internet service     0
+DeviceProtection_Yes                     0
+TechSupport_No internet service          0
+TechSupport_Yes                          0
+StreamingTV_No internet service          0
+StreamingTV_Yes                          0
+StreamingMovies_No internet service      0
+StreamingMovies_Yes                      0
+PaperlessBilling_Yes                     0
+PaymentMethod_Credit card (automatic)    0
+PaymentMethod_Electronic check           0
+PaymentMethod_Mailed check               0
+SIM_BSNL                                 0
+SIM_Jio                                  0
+SIM_Vi                                   0
+dtype: int64 
+
+Shape: (1409, 29)
+2026-08-07 20:32:30,062 - INFO - 
+__________________________Categorical Feature Selection Completed__________________________
+
+2026-08-07 20:32:30,063 - INFO - 
+Remaining train categorical columns:
+Index(['Contract', 'SeniorCitizen_1', 'Partner_Yes', 'Dependents_Yes',
+       'MultipleLines_Yes', 'InternetService_Fiber optic',
+       'InternetService_No', 'OnlineSecurity_Yes', 'OnlineBackup_Yes',
+       'DeviceProtection_Yes', 'TechSupport_Yes', 'StreamingTV_Yes',
+       'StreamingMovies_Yes', 'PaperlessBilling_Yes',
+       'PaymentMethod_Credit card (automatic)',
+       'PaymentMethod_Electronic check', 'PaymentMethod_Mailed check',
+       'SIM_BSNL', 'SIM_Jio', 'SIM_Vi'],
+      dtype='str')
+
+
+Contract                                 0
+SeniorCitizen_1                          0
+Partner_Yes                              0
+Dependents_Yes                           0
+MultipleLines_Yes                        0
+InternetService_Fiber optic              0
+InternetService_No                       0
+OnlineSecurity_Yes                       0
+OnlineBackup_Yes                         0
+DeviceProtection_Yes                     0
+TechSupport_Yes                          0
+StreamingTV_Yes                          0
+StreamingMovies_Yes                      0
+PaperlessBilling_Yes                     0
+PaymentMethod_Credit card (automatic)    0
+PaymentMethod_Electronic check           0
+PaymentMethod_Mailed check               0
+SIM_BSNL                                 0
+SIM_Jio                                  0
+SIM_Vi                                   0
+dtype: int64 
+
+Shape: (5634, 20)
+2026-08-07 20:32:30,063 - INFO - 
+Remaining test categorical columns:
+Index(['Contract', 'SeniorCitizen_1', 'Partner_Yes', 'Dependents_Yes',
+       'MultipleLines_Yes', 'InternetService_Fiber optic',
+       'InternetService_No', 'OnlineSecurity_Yes', 'OnlineBackup_Yes',
+       'DeviceProtection_Yes', 'TechSupport_Yes', 'StreamingTV_Yes',
+       'StreamingMovies_Yes', 'PaperlessBilling_Yes',
+       'PaymentMethod_Credit card (automatic)',
+       'PaymentMethod_Electronic check', 'PaymentMethod_Mailed check',
+       'SIM_BSNL', 'SIM_Jio', 'SIM_Vi'],
+      dtype='str')
+
+
+Contract                                 0
+SeniorCitizen_1                          0
+Partner_Yes                              0
+Dependents_Yes                           0
+MultipleLines_Yes                        0
+InternetService_Fiber optic              0
+InternetService_No                       0
+OnlineSecurity_Yes                       0
+OnlineBackup_Yes                         0
+DeviceProtection_Yes                     0
+TechSupport_Yes                          0
+StreamingTV_Yes                          0
+StreamingMovies_Yes                      0
+PaperlessBilling_Yes                     0
+PaymentMethod_Credit card (automatic)    0
+PaymentMethod_Electronic check           0
+PaymentMethod_Mailed check               0
+SIM_BSNL                                 0
+SIM_Jio                                  0
+SIM_Vi                                   0
+dtype: int64 
+
+Shape: (1409, 20)
+2026-08-07 20:32:30,063 - INFO - __________________Before Combining Features__________________
+
+2026-08-07 20:32:30,065 - INFO - Train numerical top five rows:
+     tenure  MonthlyCharges
+0 -0.465683       -0.000474
+1  0.885537        1.074754
+2 -1.284605       -1.376499
+3 -1.161766        0.177346
+4 -1.325551       -0.098524
+2026-08-07 20:32:30,071 - INFO - Train categorical top five rows:
+      Contract  SeniorCitizen_1  Partner_Yes  ...  SIM_BSNL  SIM_Jio  SIM_Vi
+2142         1                0            0  ...         0        1       0
+1623         2                0            0  ...         0        0       0
+6074         0                0            1  ...         0        1       0
+1362         0                0            0  ...         1        0       0
+6754         2                0            0  ...         0        0       1
+
+[5 rows x 20 columns]
+2026-08-07 20:32:30,073 - INFO - Test numerical top five rows:
+     tenure  MonthlyCharges
+0 -1.284605       -1.331629
+1  0.353238       -1.316672
+2  0.803645       -1.512772
+3 -1.284605        0.381756
+4  1.417836       -0.475768
+2026-08-07 20:32:30,080 - INFO - Test categorical top five rows:
+      Contract  SeniorCitizen_1  Partner_Yes  ...  SIM_BSNL  SIM_Jio  SIM_Vi
+185          0                0            1  ...         0        0       1
+2715         0                0            0  ...         0        0       1
+3825         2                0            1  ...         0        0       1
+1807         0                0            0  ...         0        0       0
+132          2                0            0  ...         0        0       0
+
+[5 rows x 20 columns]
+2026-08-07 20:32:30,080 - INFO - Combined Train Data
+2026-08-07 20:32:30,080 - INFO -      tenure  MonthlyCharges  Contract  SeniorCitizen_1  ...  PaymentMethod_Mailed check  SIM_BSNL  SIM_Jio  SIM_Vi
+0 -0.465683       -0.000474         1                0  ...                           1         0        1       0
+1  0.885537        1.074754         2                0  ...                           0         0        0       0
+2 -1.284605       -1.376499         0                0  ...                           0         0        1       0
+3 -1.161766        0.177346         0                0  ...                           0         1        0       0
+4 -1.325551       -0.098524         2                0  ...                           0         0        0       1
+
+[5 rows x 22 columns]
+2026-08-07 20:32:30,088 - INFO - (5634, 22)
+2026-08-07 20:32:30,088 - INFO - Combined Test Data
+2026-08-07 20:32:30,088 - INFO -      tenure  MonthlyCharges  Contract  SeniorCitizen_1  ...  PaymentMethod_Mailed check  SIM_BSNL  SIM_Jio  SIM_Vi
+0 -1.284605       -1.331629         0                0  ...                           0         0        0       1
+1  0.353238       -1.316672         0                0  ...                           0         0        0       1
+2  0.803645       -1.512772         2                0  ...                           1         0        0       1
+3 -1.284605        0.381756         0                0  ...                           0         0        0       0
+4  1.417836       -0.475768         2                0  ...                           0         0        0       0
+
+[5 rows x 22 columns]
+2026-08-07 20:32:30,095 - INFO - (1409, 22)
+2026-08-07 20:32:30,095 - INFO - 
+__________________________Data Balancing is beginning__________________________
+
+2026-08-07 20:32:30,095 - INFO - Before applying SMOTENC  on final_train_data shape: (5634, 22)
+2026-08-07 20:32:30,095 - INFO - Before applying SMOTENC on y_train class distribution:
+Churn
+0    4138
+1    1496
+Name: count, dtype: int64
+2026-08-07 20:32:30,558 - INFO - After applying SMOTENC - X_train shape: (6638, 22)
+2026-08-07 20:32:30,559 - INFO - After applying SMOTENC - y_train class distribution:
+Churn
+0    4138
+1    2500
+Name: count, dtype: int64
+2026-08-07 20:32:30,559 - INFO - 
+__________________________Comparing All Models__________________________
+
+2026-08-07 20:32:37,221 - INFO - _____________________________Model comparison completed successfully________________________.
+2026-08-07 20:32:37,221 - INFO - _________________:- Best model: Gradient Boosting -: ___________
+2026-08-07 20:32:37,221 - INFO - 
+__________________________Tuning Best Model__________________________
+
+2026-08-07 20:32:46,762 - INFO - Tuned best model ready: GradientBoostingClassifier(max_depth=5, max_features='log2', min_samples_leaf=3,
+                           random_state=42, subsample=0.9)
+2026-08-07 20:32:46,762 - INFO - 
+__________________Testing Tuned Gradient Boosting Model__________________
+
+2026-08-07 20:32:46,765 - INFO - Accuracy : 
+0.8034066713981547
+2026-08-07 20:32:46,766 - INFO - [[890 146]
+ [131 242]]
+2026-08-07 20:32:46,771 - INFO -               precision    recall  f1-score   support
+
+           0       0.87      0.86      0.87      1036
+           1       0.62      0.65      0.64       373
+
+    accuracy                           0.80      1409
+   macro avg       0.75      0.75      0.75      1409
+weighted avg       0.81      0.80      0.80      1409
+
+2026-08-07 20:32:46,771 - INFO - Prediction on test data completed successfully.
+2026-08-07 20:32:46,771 - INFO - 
+__________________________Training Final Model (Gradient Boosting)__________________________
+
+2026-08-07 20:32:47,299 - INFO - Final model trained: GradientBoostingClassifier(random_state=42)
+2026-08-07 20:32:47,299 - INFO - 
+__________________________Evaluating Final Model on Test Data__________________________
+
+2026-08-07 20:32:47,302 - INFO - Final Model Accuracy : 0.8055358410220014
+2026-08-07 20:32:47,304 - INFO - Confusion Matrix:
+[[882 154]
+ [120 253]]
+2026-08-07 20:32:47,309 - INFO - 
+Classification Report:
+              precision    recall  f1-score   support
+
+           0       0.88      0.85      0.87      1036
+           1       0.62      0.68      0.65       373
+
+    accuracy                           0.81      1409
+   macro avg       0.75      0.76      0.76      1409
+weighted avg       0.81      0.81      0.81      1409
+
+2026-08-07 20:32:47,312 - INFO - ROC-AUC Score (Test Data): 0.8573
+2026-08-07 20:32:47,312 - INFO - Final model evaluation completed successfully.
+2026-08-07 20:32:47,315 - INFO -                                   Feature  Importance
+2                                Contract    0.494695
+0                                  tenure    0.168806
+7             InternetService_Fiber optic    0.081217
+1                          MonthlyCharges    0.067912
+17         PaymentMethod_Electronic check    0.045217
+9                      OnlineSecurity_Yes    0.038057
+15                   PaperlessBilling_Yes    0.022695
+8                      InternetService_No    0.020874
+12                        TechSupport_Yes    0.018368
+14                    StreamingMovies_Yes    0.012648
+6                       MultipleLines_Yes    0.009031
+13                        StreamingTV_Yes    0.004326
+10                       OnlineBackup_Yes    0.004009
+18             PaymentMethod_Mailed check    0.003257
+16  PaymentMethod_Credit card (automatic)    0.002674
+5                          Dependents_Yes    0.002118
+3                         SeniorCitizen_1    0.001340
+21                                 SIM_Vi    0.001064
+19                               SIM_BSNL    0.000917
+4                             Partner_Yes    0.000547
+11                   DeviceProtection_Yes    0.000228
+20                                SIM_Jio    0.000002
+2026-08-07 20:32:47,316 - INFO - 
+__________________________Saving Final Model__________________________
+
+2026-08-07 20:32:47,319 - INFO - Model saved successfully as 'final_churn_model.pkl'
+2026-08-07 20:32:47,321 - INFO - Model columns saved successfully as 'model_columns.pkl'

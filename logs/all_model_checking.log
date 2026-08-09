@@ -1,0 +1,198 @@
+2026-08-07 20:32:30,559 - INFO - ============KNN==========
+2026-08-07 20:32:32,732 - INFO - KNN Test Accuracy 
+ : 0.7409510290986515
+
+
+2026-08-07 20:32:32,733 - INFO - KNN Confusion Matrix 
+ : [[807 229]
+ [136 237]]
+
+
+2026-08-07 20:32:32,737 - INFO - KNN Classification report 
+ :               precision    recall  f1-score   support
+
+           0       0.86      0.78      0.82      1036
+           1       0.51      0.64      0.56       373
+
+    accuracy                           0.74      1409
+   macro avg       0.68      0.71      0.69      1409
+weighted avg       0.76      0.74      0.75      1409
+
+
+
+2026-08-07 20:32:32,737 - INFO - ============Naive Bayes==========
+2026-08-07 20:32:32,742 - INFO - Naive Bayes Test Accuracy 
+ : 0.765791341376863
+
+
+2026-08-07 20:32:32,743 - INFO - Naive Bayes Confusion Matrix 
+ : [[787 249]
+ [ 81 292]]
+
+
+2026-08-07 20:32:32,749 - INFO - Naive Bayes Classification report 
+ :               precision    recall  f1-score   support
+
+           0       0.91      0.76      0.83      1036
+           1       0.54      0.78      0.64       373
+
+    accuracy                           0.77      1409
+   macro avg       0.72      0.77      0.73      1409
+weighted avg       0.81      0.77      0.78      1409
+
+
+
+2026-08-07 20:32:32,749 - INFO - ============Logistic Regression==========
+2026-08-07 20:32:32,763 - INFO - Logistic Regression Test Accuracy 
+ : 0.794889992902768
+
+
+2026-08-07 20:32:32,764 - INFO - Logistic Regression Confusion Matrix 
+ : [[857 179]
+ [110 263]]
+
+
+2026-08-07 20:32:32,768 - INFO - Logistic Regression Classification report 
+ :               precision    recall  f1-score   support
+
+           0       0.89      0.83      0.86      1036
+           1       0.60      0.71      0.65       373
+
+    accuracy                           0.79      1409
+   macro avg       0.74      0.77      0.75      1409
+weighted avg       0.81      0.79      0.80      1409
+
+
+
+2026-08-07 20:32:32,768 - INFO - ============Decision Tree==========
+2026-08-07 20:32:32,795 - INFO - Decision Tree Test Accuracy 
+ : 0.7324343506032647
+
+
+2026-08-07 20:32:32,796 - INFO - Decision Tree Confusion Matrix 
+ : [[829 207]
+ [170 203]]
+
+
+2026-08-07 20:32:32,801 - INFO - Decision Tree Classification report 
+ :               precision    recall  f1-score   support
+
+           0       0.83      0.80      0.81      1036
+           1       0.50      0.54      0.52       373
+
+    accuracy                           0.73      1409
+   macro avg       0.66      0.67      0.67      1409
+weighted avg       0.74      0.73      0.74      1409
+
+
+
+2026-08-07 20:32:32,801 - INFO - ============Random Forest==========
+2026-08-07 20:32:33,238 - INFO - Random Forest Test Accuracy 
+ : 0.7799858055358411
+
+
+2026-08-07 20:32:33,238 - INFO - Random Forest Confusion Matrix 
+ : [[901 135]
+ [175 198]]
+
+
+2026-08-07 20:32:33,243 - INFO - Random Forest Classification report 
+ :               precision    recall  f1-score   support
+
+           0       0.84      0.87      0.85      1036
+           1       0.59      0.53      0.56       373
+
+    accuracy                           0.78      1409
+   macro avg       0.72      0.70      0.71      1409
+weighted avg       0.77      0.78      0.78      1409
+
+
+
+2026-08-07 20:32:33,243 - INFO - ============Adaboost==========
+2026-08-07 20:32:33,543 - INFO - Adaboost Test Accuracy 
+ : 0.801277501774308
+
+
+2026-08-07 20:32:33,544 - INFO - Adaboost Confusion Matrix 
+ : [[858 178]
+ [102 271]]
+
+
+2026-08-07 20:32:33,548 - INFO - Adaboost Classification report 
+ :               precision    recall  f1-score   support
+
+           0       0.89      0.83      0.86      1036
+           1       0.60      0.73      0.66       373
+
+    accuracy                           0.80      1409
+   macro avg       0.75      0.78      0.76      1409
+weighted avg       0.82      0.80      0.81      1409
+
+
+
+2026-08-07 20:32:33,548 - INFO - ============Gradient Boosting==========
+2026-08-07 20:32:34,037 - INFO - Gradient Boosting Test Accuracy 
+ : 0.8055358410220014
+
+
+2026-08-07 20:32:34,038 - INFO - Gradient Boosting Confusion Matrix 
+ : [[882 154]
+ [120 253]]
+
+
+2026-08-07 20:32:34,043 - INFO - Gradient Boosting Classification report 
+ :               precision    recall  f1-score   support
+
+           0       0.88      0.85      0.87      1036
+           1       0.62      0.68      0.65       373
+
+    accuracy                           0.81      1409
+   macro avg       0.75      0.76      0.76      1409
+weighted avg       0.81      0.81      0.81      1409
+
+
+
+2026-08-07 20:32:34,043 - INFO - ============Xtreme Gradient Boosting==========
+2026-08-07 20:32:34,186 - INFO - Xtreme Gradient Boosting Test Accuracy 
+ : 0.7735982966643009
+
+
+2026-08-07 20:32:34,188 - INFO - Xtreme Gradient Boosting Confusion Matrix 
+ : [[883 153]
+ [166 207]]
+
+
+2026-08-07 20:32:34,194 - INFO - Xtreme Gradient Boosting Classification report 
+ :               precision    recall  f1-score   support
+
+           0       0.84      0.85      0.85      1036
+           1       0.57      0.55      0.56       373
+
+    accuracy                           0.77      1409
+   macro avg       0.71      0.70      0.71      1409
+weighted avg       0.77      0.77      0.77      1409
+
+
+
+2026-08-07 20:32:34,194 - INFO - ==============Support Vector Machine (SVC)==================
+2026-08-07 20:32:35,177 - INFO - Support Vector Machine Test Accuracy 
+ : 0.7984386089425124
+
+
+2026-08-07 20:32:35,178 - INFO - Support Vector Machine Confusion Matrix 
+ : [[884 152]
+ [132 241]]
+
+
+2026-08-07 20:32:35,182 - INFO - Support Vector Machine Classification Report 
+ :               precision    recall  f1-score   support
+
+           0       0.87      0.85      0.86      1036
+           1       0.61      0.65      0.63       373
+
+    accuracy                           0.80      1409
+   macro avg       0.74      0.75      0.75      1409
+weighted avg       0.80      0.80      0.80      1409
+
+
+

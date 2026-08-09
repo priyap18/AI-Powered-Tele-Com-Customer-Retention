@@ -1,0 +1,42 @@
+2026-08-07 20:32:29,990 - INFO - 
+__________________________Feature selection is beginning_________________________
+
+2026-08-07 20:32:29,991 - INFO - Before applying feature selection - Train numerical columns: Index(['tenure', 'MonthlyCharges', 'TotalCharges_quan_iqr'], dtype='str')
+, tenure                   0
+MonthlyCharges           0
+TotalCharges_quan_iqr    0
+dtype: int64 
+Shape: 
+(5634, 3)
+2026-08-07 20:32:29,991 - INFO - Before applying feature selection - Test numerical columns: Index(['tenure', 'MonthlyCharges', 'TotalCharges_quan_iqr'], dtype='str')
+, tenure                   0
+MonthlyCharges           0
+TotalCharges_quan_iqr    0
+dtype: int64 
+Shape: 
+(1409, 3)
+2026-08-07 20:32:29,991 - INFO - 
+_________________Correlation-Based Feature Selection is beginning_________________
+
+2026-08-07 20:32:29,991 - INFO - Checking correlation between numerical features:
+
+2026-08-07 20:32:29,994 - INFO -                          tenure  MonthlyCharges  TotalCharges_quan_iqr
+tenure                 1.000000        0.253803               0.854084
+MonthlyCharges         0.253803        1.000000               0.636992
+TotalCharges_quan_iqr  0.854084        0.636992               1.000000
+2026-08-07 20:32:29,994 - INFO - 
+
+Removing 'TotalCharges_quan_iqr' because it is highly correlated with 'tenure' and 'MonthlyCharges', leading to multicollinearity.
+
+2026-08-07 20:32:29,995 - INFO - ____________________After applying Correlation-Based Feature Selection_______________________ 
+Train numerical columns: Index(['tenure', 'MonthlyCharges'], dtype='str')
+
+tenure            0
+MonthlyCharges    0
+dtype: int64 Shape: (5634, 2)
+2026-08-07 20:32:29,995 - INFO - 
+_____________________________After applying Correlation-Based Feature Selection ________________________ 
+ testing numerical columns: Index(['tenure', 'MonthlyCharges'], dtype='str')
+tenure            0
+MonthlyCharges    0
+dtype: int64 Shape: (1409, 2)

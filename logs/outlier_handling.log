@@ -1,0 +1,32 @@
+2026-08-07 20:32:29,979 - INFO - 
+__________________________Outlier handling is beginning_________________________
+
+2026-08-07 20:32:29,980 - INFO - Before applying outlier handling - Train numerical columns: Index(['tenure', 'MonthlyCharges', 'TotalCharges_quan'], dtype='str')
+, tenure               0
+MonthlyCharges       0
+TotalCharges_quan    0
+dtype: int64 Shape: (5634, 3)
+2026-08-07 20:32:29,980 - INFO - Before applying outlier handling - Test numerical columns: Index(['tenure', 'MonthlyCharges', 'TotalCharges_quan'], dtype='str')
+, tenure               0
+MonthlyCharges       0
+TotalCharges_quan    0
+dtype: int64 Shape: (1409, 3)
+2026-08-07 20:32:29,981 - INFO - tenure Number of outliers: 0
+2026-08-07 20:32:29,982 - INFO - MonthlyCharges Number of outliers: 0
+2026-08-07 20:32:29,983 - INFO - TotalCharges_quan Number of outliers: 37
+2026-08-07 20:32:29,984 - INFO - 
+__________________________Outlier handling completed successfully_________________________
+
+2026-08-07 20:32:29,985 - INFO - tenure Number of outliers: 0
+2026-08-07 20:32:29,986 - INFO - MonthlyCharges Number of outliers: 0
+2026-08-07 20:32:29,987 - INFO - TotalCharges_quan_iqr Number of outliers: 0
+2026-08-07 20:32:29,987 - INFO - After applying outlier handling - Train numerical columns: Index(['tenure', 'MonthlyCharges', 'TotalCharges_quan_iqr'], dtype='str')
+, tenure                   0
+MonthlyCharges           0
+TotalCharges_quan_iqr    0
+dtype: int64 Shape: (5634, 3)
+2026-08-07 20:32:29,988 - INFO - After applying outlier handling - Test numerical columns: Index(['tenure', 'MonthlyCharges', 'TotalCharges_quan_iqr'], dtype='str')
+, tenure                   0
+MonthlyCharges           0
+TotalCharges_quan_iqr    0
+dtype: int64 Shape: (1409, 3)

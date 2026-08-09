@@ -1,0 +1,8 @@
+2026-08-07 20:32:37,221 - INFO - 
+______________________________Hyperparameter Tuning Gradient Boosting__________________________
+
+2026-08-07 20:32:46,760 - INFO - Best Parameters:
+{'subsample': 0.9, 'n_estimators': 100, 'min_samples_split': 2, 'min_samples_leaf': 3, 'max_features': 'log2', 'max_depth': 5, 'learning_rate': 0.1}
+2026-08-07 20:32:46,761 - INFO - Best Cross-Validation roc_auc: 0.8710
+2026-08-07 20:32:46,762 - INFO - GradientBoostingClassifier(max_depth=5, max_features='log2', min_samples_leaf=3,
+                           random_state=42, subsample=0.9)
